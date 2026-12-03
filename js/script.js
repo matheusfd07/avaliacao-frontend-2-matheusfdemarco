@@ -1,34 +1,44 @@
-// Os eventos e as seleções iniciais já estão conectados.
-// Investigue os comportamentos indicados nas pistas e complete a rotina.
 const botaoDesenvolvimento = document.querySelector("#modo-desenvolvimento");
 const botaoProducao = document.querySelector("#modo-producao");
+const botoes = document.querySelectorAll(".botao-modo");
 const mensagem = document.querySelector("#mensagem-modo");
 const imagem = document.querySelector("#imagem-modo");
 
-function alterarModo(modo) {
-  let texto; // Variável para armazenar o texto da mensagem
-  let botaoSelecionado; // Variável para armazenar o botão selecionado
-
-  if (modo === "desenvolvimento") {
-    texto =
-      "Desenvolvimento: experimente e teste alterações antes de publicar.";
-    botaoSelecionado = botaoDesenvolvimento;
-  } else {
-    texto = "Produção: disponibilize a versão aprovada para os usuários.";
-    botaoSelecionado = botaoProducao;
-  }
-
-  mensagem.textContent += " " + texto;
-  botaoSelecionado.classList.add("ativo");
-
-  // A COMPLETAR: atualizar a imagem e seu texto alternativo conforme o modo.
-  // Arquivos disponíveis: img/desenvolvimento.svg e img/producao.svg.
-}
-
-botaoDesenvolvimento.addEventListener("click", function () {
+botaoDesenvolvimento.addEventListener("click", () => {
   alterarModo("desenvolvimento");
+  botaoDesenvolvimento.classList.add("ativo");
 });
 
-botaoProducao.addEventListener("click", function () {
+botaoProducao.addEventListener("click", () => {
   alterarModo("producao");
+  botaoProducao.classList.add("ativo");
 });
+
+function alterarModo(modo) {
+  botoes.forEach((botao) => {
+    botao.classList.remove("ativo");
+  });
+
+  imagem.setAttribute("src", `./img/${modo}.svg`);
+
+  switch (modo) {
+    case "desenvolvimento":
+      mensagem.textContent =
+        "Desenvolvimento: experimente e teste alterações antes de publicar.";
+      imagem.setAttribute(
+        "alt",
+        "Ilustração de uma estação de desenvolvimento com editor de código."
+      );
+      break;
+    case "producao":
+      mensagem.textContent =
+        "Produção: disponibilize a versão aprovada para os usuários.";
+      imagem.setAttribute(
+        "alt",
+        "Ilustração de um ambiente de produção com a aplicação publicada para os usuários."
+      );
+      break;
+    default:
+      return;
+  }
+}
